@@ -30,19 +30,19 @@ jobs:
         run: ruff check --fix .
 
   build:
-   needs: lint
-   runs-on: ubuntu-latest
-   steps:
-     - name: clonning the code
-       uses: actions/checkout@v7
-
-     - name: building docker iamge
-       uses: docker/build-push-action@v6
-      with:
-        context: .
-        file: Dockerfile-multistage
-        push: false
-        load: true
-        tags: flask-app:latest
-        
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: clonning the code
+        uses: actions/checkout@v7
+  
+      - name: building docker iamge
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile-multistage
+          push: false
+          load: true
+          tags: flask-app:latest
+          
         
