@@ -50,6 +50,6 @@ jobs:
           file: Dockerfile-multistage
           push: true
           load: true
-          tags: Tarunya30/flask-app:latest
+          tags: tarunya30/flask-app:latest
           
         
