@@ -50,6 +50,6 @@ jobs:
           file: Dockerfile-multistage
           push: true
           load: true
-          tags: flask-app:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/flask-app:latest
           
         
