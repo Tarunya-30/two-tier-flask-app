@@ -1,0 +1,33 @@
+name: CI
+
+on: 
+  workflow_dispatch:
+
+jobs:
+
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonning the code
+        uses: actions/checkout@v7
+
+      - name: installing python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          chache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: checking the version
+        run: python --version
+
+      - name: installing the ruff
+        run: pip install ruff
+
+      - name: checking code with ruff
+        run: ruff .
+
+        
+        
